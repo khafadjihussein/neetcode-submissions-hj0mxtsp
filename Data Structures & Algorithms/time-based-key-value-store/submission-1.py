@@ -1,0 +1,16 @@
+class TimeMap:
+
+    def __init__(self):
+        self.keymap = defaultdict(list)
+        
+
+    def set(self, key: str, value: str, timestamp: int) -> None:
+        self.keymap[key].append([value, timestamp])
+
+        
+
+    def get(self, key: str, timestamp: int) -> str:
+        if len(self.keymap[key]) == 1:
+            return self.keymap[key][0][0]
+
+        
